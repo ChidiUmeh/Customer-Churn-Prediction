@@ -51,7 +51,7 @@ else:
     def user_input_features():
         age = st.sidebar.slider("Age", 18, 100, 35)
         login_freq = st.sidebar.number_input("Login Frequency ", 0, 100, 10)
-        amount_spent = st.sidebar.number_input("Amount Spent on Products", 0.0, 50000.0, 500.0)
+        amount_spent = st.sidebar.number_input("Amount Spent on Products in $", 0.0, 50000.0, 500.0)
         is_widowed = st.sidebar.radio("Marital Status: Widowed?", ["No", "Yes"])
         online_banking = st.sidebar.radio("Uses Online Banking?", ["No", "Yes"])
         income_choice = st.sidebar.selectbox("Income Level", ["Low", "Medium", "High"])
