@@ -11,7 +11,7 @@ st.title("👤 Customer Churn Predictor")
 
 # --- File Uploader ---
 st.header("Upload Dataset (Optional)")
-uploaded_file = st.file_uploader("Choose a CSV file for bulk prediction", type=["csv"])
+uploaded_file = st.file_uploader("Choose a CSV file for bulk prediction. Please check the manual entry Summary for the column format and required columns", type=["csv"])
 
 # Define columns that need scaling
 cols_to_scale = ['Age', 'LoginFrequency', 'AmountSpent']
@@ -30,11 +30,19 @@ if uploaded_file is not None:
 
         # Scale only the required columns in the uploaded file
         new_df[cols_to_scale] = scaler.transform(new_df[cols_to_scale])
+        income_map = {"Low": 0, "Medium": 1, "High": 2} 
+        new_df['Widowed'] = np.where(new_df['Widowed']=='No', 0,1)
+        new_df['Online Banking'] = np.where(new_df['Online Banking']=='No', 0,1)
+        new_df['IncomeLevel'] = new_df['IncomeLevel'].map(income_map)
+        # Rename specific columns
+        new_df.rename(columns={'Widowed': 'MaritalStatus_Widowed', 'Online Banking': 'ServiceUsage_Online Banking'}, inplace=True)
+
+
 
         if st.button("Predict Bulk Churn"):
             preds = model.predict(new_df[['Age','LoginFrequency','AmountSpent','IncomeLevel','MaritalStatus_Widowed','ServiceUsage_Online Banking']])
             new_df['Churn_Prediction'] = ["Churn" if p == 1 else "Stay" for p in preds]
-            df['Churn_Prediction'] = ["Churn" if p == 1 else "Stay" for p in preds]
+            df['Churn Prediction'] = ["Churn" if p == 1 else "Stay" for p in preds]
             st.success("Bulk Prediction Complete!")
             st.dataframe(df)
             
